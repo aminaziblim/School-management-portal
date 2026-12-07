@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b3b82">
+  <meta name="description" content="MINAH INTERNATIONAL School Management Portal">
+  <title>MINAH INTERNATIONAL | School Portal</title>
+  <link rel="manifest" href="manifest.json"><link rel="stylesheet" href="styles.css">
+  <style>
+     .logo {
+  height: 85px;
+  width: 85px;
+  object-fit:contain;
+  border-radius:50%;
+}
+.sidebar-logo {
+  height: 42px;
+  width: 42px;
+  object-fit: contain;
+  border-radius:50%;}
+.auth-wrap {
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: flex-start;
+min-height: 100vh;
+width: 100%;
+max-width: 480px; 
+margin: 0 auto;
+padding: 20px;
+}
+.brand-panel {
+width: 100%;
+min-height: auto;
+padding: 24px 20px;
+border-radius: 12px 12px 0 0; 
+text-align: center;
+}
+.auth-card {
+width: 100%;
+max-width: 100%;
+padding: 24px 20px;
+border-radius: 0 0 12px 12px; /* Rounds bottom corners */
+}
+  </style>
+</head>
+<body>
+  <div id="authView" class="auth-wrap">
+    <section class="brand-panel">
+      <div class="crest">
+        <img src="logo.jpeg.jpeg" alt="Minah International logo" class="logo">
+      </div>
+      <h1>MINAH INTERNATIONAL</h1>
+      <h2>School Management Portal</h2>
+
+      <p>Building a brighter future together.</p>
+    </section>
+    <section class="auth-card">
+      <div class="tabs"><button id="signupTab" class="active">Create Account</button><button id="loginTab">Login</button></div>
+      <h2 id="authTitle">Join MINAH INTERNATIONAL</h2><p class="muted" id="authHint">Fill in the details below to create your account.</p>
+      <form id="authForm">
+        <label>Login as<select id="role"><option value="parent">Parent</option><option value="admin">Administrator</option></select></label>
+        <label id="nameLabel">Full Name<input id="fullName" autocomplete="name" required placeholder="Enter full name"></label>
+        <label>Email Address<input id="email" type="email" autocomplete="email" required placeholder="name@example.com"></label>
+        <label>Create Password<input id="password" type="password" autocomplete="new-password" required minlength="8" placeholder="At least 8 characters"></label>
+        <label id="confirmLabel">Confirm Password<input id="confirmPassword" type="password" autocomplete="new-password" required minlength="8" placeholder="Re-enter password"></label>
+        <label id="studentLabel">Child's Student ID<input id="studentId" placeholder="e.g. MIS-001 (from the school)"></label>
+        <button class="primary wide" type="submit" id="authSubmit">Sign Up</button>
+      </form><p id="authMessage" class="message"></p>
+      <p class="muted small">Demo portal: accounts and records are stored in this browser only.</p>
+    </section>
+  </div>
+  <div id="appView" class="app hidden">
+    <div id="backdrop" class="backdrop"></div>
+    <aside class="sidebar"><div class="school-brand"><img src="logo.jpeg.jpeg" alt="Minah International logo" class="sidebar-logo"><div><b>MINAH<br>INTERNATIONAL</b><small>School Portal</small></div></div>
+      <nav id="nav"></nav><button id="logout" class="logout">↪ Logout</button>
+    </aside>
+    <main class="main"><header><button id="menuToggle" class="menu">☰</button><h2 id="welcome">Welcome</h2><span class="user-chip" id="userChip">Admin</span></header>
+      <section id="pageContent" class="content"></section>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body></html>
