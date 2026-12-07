@@ -8,19 +8,28 @@
   <link rel="manifest" href="manifest.json"><link rel="stylesheet" href="styles.css">
   <style>
      .logo {
-  height: 60px;
-  width: auto;
+  height: 85px;
+  width: 85px;
+  object-fit:contain;
+  border-radius:50%;
+}
+.sidebar-logo {
+  height: 42px;
+  width: 42px
+  object-fit: contain;
+  border-radius:50%;
 }
   </style>
 </head>
 <body>
-  <header>
-  <img src="logo.jpeg.jpeg" alt="Minah International logo" class="logo">
-  <h1>School Management Portal</h1>
-</header>
   <div id="authView" class="auth-wrap">
     <section class="brand-panel">
-      <div class="crest">📘</div><h1>MINAH INTERNATIONAL</h1><h2>School Management Portal</h2>
+      <div class="crest">
+        <img src="logo.jpeg.jpeg" alt="Minah International logo" class="logo">
+      </div>
+      <h1>MINAH INTERNATIONAL</h1>
+      <h2>School Management Portal</h2>
+
       <p>Building a brighter future together.</p>
     </section>
     <section class="auth-card">
@@ -37,7 +46,7 @@
     </section>
   </div>
   <div id="appView" class="app hidden">
-    <aside class="sidebar"><div class="school-brand"><span>📘</span><div><b>MINAH<br>INTERNATIONAL</b><small>School Portal</small></div></div>
+    <aside class="sidebar"><div class="school-brand"><img src="logo.jpeg.jpeg" alt="Minah International logo" class="sidebar-logo"><div><b>MINAH<br>INTERNATIONAL</b><small>School Portal</small></div></div>
       <nav id="nav">
         <button data-page="Dashboard" class="selected">▦ Dashboard</button><button data-page="Students">♙ Students</button><button data-page="Teachers">♟ Teachers</button><button data-page="Classes & Subjects">▤ Classes & Subjects</button><button data-page="Attendance">▣ Attendance</button><button data-page="Fees & Payments">▣ Fees & Payments</button><button data-page="Examination Results">🏆 Examination Results</button><button data-page="Reports">▥ Reports</button><button data-page="Settings">⚙ Settings</button>
       </nav><button id="logout" class="logout">↪ Logout</button>
