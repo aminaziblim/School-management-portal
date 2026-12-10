@@ -1,11 +1,11 @@
-import { initializeApp } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js';
+import { initializeApp } from 'https://gstatic.com';
 import {
 getAuth,
 signInWithEmailAndPassword,
 signOut,
 onAuthStateChanged,
 sendPasswordResetEmail
-} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js';
+} from 'https://gstatic.com';
 import {
 getFirestore,
 doc,
@@ -16,11 +16,11 @@ addDoc,
 deleteDoc,
 getDocs,
 serverTimestamp
-} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js';
+} from 'https://gstatic.com';
 
 const firebaseConfig = {
 apiKey: 'AIzaSyCgcw07q5D-KUFQTjJyYdwzjBd8aV53rjU',
-authDomain: 'minah-international.firebaseapp.com',
+authDomain: 'https://firebaseapp.com',
 projectId: 'minah-international',
 storageBucket: 'minah-international.firebasestorage.app',
 messagingSenderId: '306825932672',
@@ -28,7 +28,6 @@ appId: '1:306825932672:web:c8707c3d954c999264db65',
 measurementId: 'G-Z7PPE3H7H0'
 };
 
-// Admin email (set password to admin@2026 in Firebase Authentication)
 const ADMIN_EMAIL = 'admin@minahinternational.com';
 
 const app = initializeApp(firebaseConfig);
@@ -55,7 +54,7 @@ const fieldMap = {
 };
 
 function say(t) {
-$('authMessage').textContent = t;
+if ($('authMessage')) $('authMessage').textContent = t;
 }
 
 function esc(x) {
@@ -68,13 +67,13 @@ return String(x ?? '').replace(/[&<>"']/g, c => ({
 }[c]));
 }
 
-// Hide parent signup elements if still present in HTML
 if ($('signupToggle')) $('signupToggle').classList.add('hidden');
 if ($('nameWrap')) $('nameWrap').classList.add('hidden');
 if ($('confirmWrap')) $('confirmWrap').classList.add('hidden');
 if ($('authTitle')) $('authTitle').textContent = 'MINAH INTERNATIONAL Portal';
 if ($('authHint')) $('authHint').textContent = 'Sign in with your administrator or staff email and password.';
 
+if ($('resetPassword')) {
 $('resetPassword').onclick = async () => {
 let email = $('email').value.trim().toLowerCase();
 if (!email) return say('Enter your email first, then select Forgot password.');
@@ -85,7 +84,9 @@ say('Password reset email sent. Check your inbox.');
 say(e.message);
 }
 };
+}
 
+if ($('authForm')) {
 $('authForm').onsubmit = async e => {
 e.preventDefault();
 say('Signing in…');
@@ -97,6 +98,7 @@ await signInWithEmailAndPassword(auth, email, password);
 say(authError(err));
 }
 };
+}
 
 function authError(e) {
 return ({
@@ -310,3 +312,9 @@ try {
 await deleteDoc(doc(db, collections[page], b.dataset.id));
 await draw();
 } catch (err) {
+$('status').textContent = 'Delete failed: ' + err.message;
+}
+}
+};
+}
+}
