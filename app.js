@@ -5,7 +5,7 @@ const firebaseConfig={apiKey:'AIzaSyCgcw07q5D-KUFQTjJyYdwzjBd8aV53rjU',authDomai
 // Replace with the exact verified administrator email before deployment; mirror it in firestore.rules.
 const ADMIN_EMAIL='admin@minahinternational.com';
 const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app),$=id=>document.getElementById(id);
-let current=null,mode='login';
+let current=null,mode='login'; 
 const collections={'Students':'students','Teachers':'teachers','Classes':'classes','Subjects':'subjects','Attendance':'attendance','Examination Results':'results'};
 const fieldMap={'Students':['studentName','studentId','className','parentEmail'],'Teachers':['name','email','phone','subject'],'Classes':['className','classTeacher','room'],'Subjects':['subjectName','subjectCode','className','teacherEmail'],'Attendance':['studentId','date','status','parentEmail','teacherEmail'],'Examination Results':['studentId','subject','exam','score','parentEmail']};
 function say(t){$('authMessage').textContent=t}function esc(x){return String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
